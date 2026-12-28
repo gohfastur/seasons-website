@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Resident Maintenance Request — Seasons Property Holdings</title>
+<meta name="description" content="Submit a maintenance or service request for your Seasons Property Holdings residence and track progress live." />
+<link rel="icon" type="image/svg+xml" href="../assets/sph-monogram.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#1a1a18;
+    --ink-soft:#5a544c;
+    --cream:#faf8f4;
+    --cream-2:#ece5d8;
+    --clay:#c4673d;
+    --clay-dark:#9e4e2a;
+    --line:rgba(26,26,24,.12);
+    --shadow:0 18px 50px -22px rgba(26,26,24,.28);
+    --radius:18px;
+    --red-bg:#fef2f2;
+    --red-border:#fecaca;
+    --red-ink:#991b1b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(180deg,var(--cream) 0%,var(--cream-2) 100%);
+    min-height:100vh;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500;line-height:1.15;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(820px,92vw);margin:0 auto}
+  header{position:sticky;top:0;z-index:50;background:rgba(250,248,244,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+  .brand{display:flex;align-items:center;gap:12px;font-family:'Fraunces';font-size:1.18rem;font-weight:600}
+  .brand .mark{width:34px;height:34px;display:block}
+  .back-link{font-size:.9rem;font-weight:500;color:var(--ink-soft)}
+  .back-link:hover{color:var(--clay)}
+  main{padding:42px 0 72px}
+  .eyebrow{font-size:.76rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--clay)}
+  .hero-head{margin-bottom:28px}
+  .hero-head h1{font-size:clamp(2rem,4.5vw,2.8rem);margin:10px 0 12px}
+  .hero-head p{color:var(--ink-soft);font-size:1.02rem;max-width:640px}
+  .emergency-box{background:var(--red-bg);border:1.5px solid var(--red-border);border-radius:14px;padding:18px 20px;margin-bottom:28px;color:var(--red-ink);font-size:.94rem}
+  .emergency-box strong{display:block;font-size:.98rem;margin-bottom:4px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+  @media(max-width:600px){.card{padding:22px 18px}}
+  form{display:flex;flex-direction:column;gap:20px}
+  .row-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.row-2{grid-template-columns:1fr}}
+  .field{display:flex;flex-direction:column;gap:7px}
+  label{font-size:.88rem;font-weight:600;color:var(--ink)}
+  .hint{font-size:.8rem;color:var(--ink-soft);margin-top:-3px}
+  input,select,textarea{font-family:inherit;font-size:.98rem;padding:12px 14px;border:1.5px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--clay);box-shadow:0 0 0 3px rgba(196,103,61,.12)}
+  textarea{resize:vertical;min-height:115px}
+  .section-divider{border-top:1px solid var(--line);padding-top:20px;margin-top:4px}
+  .section-title{font-family:'Fraunces',Georgia,serif;font-size:1.18rem;margin-bottom:6px}
+  .urgency-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media(max-width:560px){.urgency-pills{grid-template-columns:1fr}}
+  .pill input{position:absolute;opacity:0;pointer-events:none}
+  .pill label{display:flex;flex-direction:column;gap:2px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--cream);transition:all .15s}
+  .pill label span{font-size:.78rem;font-weight:400;color:var(--ink-soft)}
+  .pill input:checked + label{border-color:var(--clay);background:#fff;box-shadow:0 0 0 2px rgba(196,103,61,.18)}
+  .pill.urg-em input:checked + label{border-color:#dc2626;background:var(--red-bg);box-shadow:0 0 0 2px rgba(220,38,38,.18)}
+  .submit-btn{background:var(--clay);color:#fff;border:none;border-radius:999px;padding:15px 28px;font-family:inherit;font-size:1.02rem;font-weight:600;cursor:pointer;transition:background .2s,transform .15s;align-self:flex-start}
+  .submit-btn:hover{background:var(--ink);transform:translateY(-1px)}
+  .submit-btn:disabled{opacity:.65;cursor:wait}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+  footer{text-align:center;color:var(--ink-soft);font-size:.86rem;padding:24px 0 36px}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="../">
+      <svg class="mark" viewBox="0 0 120 120" aria-label="Seasons Property Holdings monogram" xmlns="http://www.w3.org/2000/svg">
+        <path fill="none" stroke="#1A1A18" stroke-width="5" stroke-linecap="round" d="M109.51 66.96 A50 50 0 0 1 66.96 109.51"/>
+        <path fill="none" stroke="#1A1A18" stroke-width="5" stroke-linecap="round" d="M53.04 109.51 A50 50 0 0 1 10.49 66.96"/>
+        <path fill="none" stroke="#1A1A18" stroke-width="5" stroke-linecap="round" d="M10.49 53.04 A50 50 0 0 1 53.04 10.49"/>
+        <path fill="none" stroke="#C4673D" stroke-width="5" stroke-linecap="round" d="M66.96 10.49 A50 50 0 0 1 109.51 53.04"/>
+        <text x="60" y="60" text-anchor="middle" dominant-baseline="central" font-family="'Fraunces',Georgia,serif" font-weight="500" font-size="66" fill="#1A1A18">S</text>
+      </svg>
+      Seasons Property Holdings
+    </a>
+    <a class="back-link" href="../">← Back to home</a>
+  </nav>
+</header>
+<main class="wrap">
+  <div class="hero-head">
+    <span class="eyebrow">Resident Service Portal · No Login Required</span>
+    <h1>Submit a Maintenance Request</h1>
+    <p>Tell us what needs attention and when works best for vendor access. You'll receive an immediate confirmation email and a private live status tracker link.</p>
+  </div>
+  <div class="emergency-box">
+    <strong>Emergency Safety First</strong>
+    Fire or gas smell? Evacuate and call <b>911</b> immediately. Major water leak at 1940 Aliso? Turn off the <b>main water shut-off valve in the garage next to the water filter/softener</b>, then select <b>Emergency</b> below.
+  </div>
+  <div class="card">
+    <form id="maintForm" action="https://seasons-form.onrender.com/maintenance/submit" method="POST" enctype="multipart/form-data">
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" />
+      <div class="row-2">
+        <div class="field">
+          <label for="property_id">Property *</label>
+          <select id="property_id" name="property_id" required>
+            <option value="aliso-1940" selected>1940 Aliso Canyon Dr, Lake Forest, CA 92610</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="category">Category *</label>
+          <select id="category" name="category" required>
+            <option value="">Select category…</option>
+            <option value="HVAC">HVAC (Heating / Air Conditioning)</option>
+            <option value="Plumbing">Plumbing / Water</option>
+            <option value="Pool / Spa">Pool / Spa</option>
+            <option value="Pest Control">Pest Control</option>
+            <option value="Yard / Landscaping">Yard / Landscaping</option>
+            <option value="HOA / Community">HOA / Community / Gate / Common Area</option>
+            <option value="Electrical">Electrical / Power / Outlets</option>
+            <option value="Appliance">Appliance</option>
+            <option value="Locksmith">Doors / Locks / Security</option>
+            <option value="General">General Maintenance / Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Urgency *</label>
+        <div class="urgency-pills">
+          <div class="pill">
+            <input type="radio" id="u_routine" name="urgency" value="Routine" checked />
+            <label for="u_routine">Routine<span>Standard repair, schedule this week</span></label>
+          </div>
+          <div class="pill">
+            <input type="radio" id="u_urgent" name="urgency" value="Urgent" />
+            <label for="u_urgent">Urgent<span>AC/heat out, appliance down, leak contained</span></label>
+          </div>
+          <div class="pill urg-em">
+            <input type="radio" id="u_emergency" name="urgency" value="Emergency" />
+            <label for="u_emergency">Emergency<span>Active leak, no water/power, safety issue</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="title">Short Summary *</label>
+        <input id="title" name="title" type="text" maxlength="140" required placeholder="e.g., Downstairs AC not cooling, or Kitchen sink dripping" />
+      </div>
+      <div class="field">
+        <label for="description">Details *</label>
+        <textarea id="description" name="description" required maxlength="4000" placeholder="When did it start? Which room or area? Any error codes or noises?"></textarea>
+      </div>
+      <div class="field">
+        <label for="photos">Photos or Short Video (Optional, up to 3 files)</label>
+        <span class="hint">Adding a photo helps our vendor bring the right part on the first visit.</span>
+        <input id="photos" name="photos" type="file" accept="image/*,application/pdf" multiple />
+      </div>
+      <div class="section-divider">
+        <h2 class="section-title">Your Contact &amp; Preferred Access Windows</h2>
+        <p class="hint" style="margin-bottom:16px">Giving 2–3 windows lets us schedule the vendor directly without back-and-forth.</p>
+        <div class="row-2" style="margin-bottom:16px">
+          <div class="field">
+            <label for="tenant_name">Your Name *</label>
+            <input id="tenant_name" name="tenant_name" type="text" required placeholder="Full name" />
+          </div>
+          <div class="field">
+            <label for="tenant_email">Email Address *</label>
+            <input id="tenant_email" name="tenant_email" type="email" required placeholder="you@example.com" />
+          </div>
+        </div>
+        <div class="row-2" style="margin-bottom:16px">
+          <div class="field">
+            <label for="tenant_phone">Mobile Phone *</label>
+            <input id="tenant_phone" name="tenant_phone" type="tel" required placeholder="(555) 123-4567" />
+          </div>
+          <div class="field">
+            <label for="window_1">Preferred Window #1 *</label>
+            <input id="window_1" name="window_1" type="text" required placeholder="e.g., Tomorrow 9:00 AM – 12:00 PM" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="window_2">Preferred Window #2 (Optional)</label>
+            <input id="window_2" name="window_2" type="text" placeholder="e.g., Wednesday 1:00 PM – 4:00 PM" />
+          </div>
+          <div class="field">
+            <label for="window_3">Preferred Window #3 / Entry Notes (Optional)</label>
+            <input id="window_3" name="window_3" type="text" placeholder="e.g., OK to enter with 24h notice / pets inside" />
+          </div>
+        </div>
+      </div>
+      <button id="submitBtn" class="submit-btn" type="submit">Submit Request &amp; Get Live Tracker →</button>
+    </form>
+  </div>
+</main>
+<footer>
+  Seasons Property Holdings LLC · Questions? Email <a href="mailto:manager@seasonspropertyholdings.com" style="text-decoration:underline">manager@seasonspropertyholdings.com</a>
+</footer>
+<script>
+  document.getElementById('maintForm').addEventListener('submit', function(e) {
+    const files = document.getElementById('photos').files;
+    if (files.length > 3) { e.preventDefault(); alert('Please attach at most 3 files.'); return; }
+    for (let i = 0; i < files.length; i++) {
+      if (files[i].size > 6 * 1024 * 1024) { e.preventDefault(); alert('Each file must be under 6 MB.'); return; }
+    }
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Submitting request…';
+  });
+</script>
+</body>
+</html>
